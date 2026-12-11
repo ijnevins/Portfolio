@@ -1,0 +1,248 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flippy Flap! (Interactive Demo)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; text-align: center; padding: 20px; background: #f0f3f5; margin: 0; }
+  .demo-banner { max-width: 750px; margin: 0 auto 12px; font-size: 0.88em; color: #444; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .demo-banner a { color: #007bff; text-decoration: none; font-weight: 600; }
+  .demo-banner a:hover { text-decoration: underline; }
+  .container { position: relative; max-width: 750px; margin: 0 auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+  h1 { font-size: 2em; margin-bottom: 20px; font-weight: 600; }
+  input[type="text"] { width: 90%; padding: 12px; font-size: 1em; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 5px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); }
+  .reset-name-btn { position: absolute; top: 15px; left: 15px; width: auto; background: #f8f9fa; color: #6c757d; border: 1px solid #dee2e6; padding: 5px 10px; border-radius: 4px; font-size: 0.75em; cursor: pointer; }
+  .reset-name-btn:hover { background: #e2e6ea; color: #333; }
+  .buttons { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+  button { width: 100%; padding: 12px 15px; font-size: 1em; border: none; border-radius: 8px; cursor: pointer; color: white; font-weight: 600; transition: background 0.2s; }
+  .ian { background: #007bff; }
+  .ian:hover { background: #0056b3; }
+  .eleri { background: #ff69b4; }
+  .eleri:hover { background: #e0589a; }
+  .both { background: #5a6268; }
+  .both:hover { background: #4e555b; }
+  .ian-text { color: #007bff; font-weight: 600; }
+  .eleri-text { color: #ff69b4; font-weight: 600; }
+  .status-box { background: #222; color: #fff; font-family: monospace; font-size: 1.1em; padding: 5px 0; border-radius: 4px; text-align: center; white-space: pre; letter-spacing: 0.12em; }
+  .dashboard-grid { display: flex; gap: 20px; text-align: left; align-items: flex-start; margin-top: 20px; }
+  .dashboard-col { flex: 1; }
+  .status-row { display: flex; align-items: center; margin-bottom: 6px; }
+  @media (max-width: 600px) {
+    .dashboard-grid { flex-direction: column; gap: 10px; }
+    .dashboard-col { width: 100%; }
+    .status-row { flex-direction: column; align-items: stretch; gap: 4px; }
+    .status-row span { text-align: left !important; width: 100% !important; }
+  }
+  #signin-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+  .signin-box { background: white; padding: 30px; border-radius: 12px; text-align: center; width: 300px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  <a href="index.html#proj-splitflap">&larr; Back to Ian Nevins Portfolio</a>
+  <span>Interactive Frontend Demo (Simulated Hardware &mdash; No Live MQTT)</span>
+</div>
+
+<div id="signin-overlay" class="hidden">
+  <div class="signin-box">
+    <h2>Welcome!</h2>
+    <p>Enter a display name for the simulated message log.</p>
+    <input type="text" id="username_input" placeholder="Your Name" style="width: 100%; padding: 10px; margin-bottom: 15px; box-sizing: border-box; font-size: 1.1em;">
+    <button class="ian" onclick="submitName()">Enter</button>
+  </div>
+</div>
+
+<div class="container">
+  <button class="reset-name-btn" onclick="clearName()">Change Name</button>
+  <h1>Flippy Flap!</h1>
+
+  <div style="text-align: center; margin-bottom: 15px;">
+    <input type="text" id="message_input" placeholder="Enter message (max 6 chars)" autofocus maxlength="6" oninput="updateCharCount()" style="width: 90%; box-sizing: border-box; display: inline-block;">
+    <p style="margin-top: 5px; font-size: 0.9em; color: #555;">
+      Characters remaining: <span id="char_count_display">6</span>
+      <span id="validation_error" style="color: red; font-weight: bold; margin-left: 10px;"></span>
+    </p>
+    <div class="buttons">
+      <button class="ian" onclick="sendMessage('Ian')">Send to Ian</button>
+      <button class="eleri" onclick="sendMessage('Eleri')">Send to Eleri</button>
+      <button class="both" onclick="sendMessage('Both')">Send to Both</button>
+    </div>
+    <p id="status" style="text-align: center; margin-top: 0; font-weight: 600; font-size: 1em; color: #28a745;">Demo Mode Ready (Simulated ESP32-S3 Units)</p>
+  </div>
+
+  <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+
+  <div class="dashboard-grid">
+    <div class="dashboard-col" style="display: flex; flex-direction: column; align-items: center; align-self: flex-start;">
+      <h3 style="margin-top: 0; margin-bottom: 5px; text-align: center;">Live Preview</h3>
+      <div id="flap_preview" class="status-box" style="width: 100%; max-width: 280px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 1.5em; margin-bottom: 5px;">      </div>
+      <p id="sent_status_message" style="text-align: center; font-size: 0.9em; font-weight: 600; margin: 0; min-height: 10px;"></p>
+    </div>
+
+    <div class="dashboard-col">
+      <h3 style="margin-top: 0; text-align: center; margin-bottom: 5px;">Display Status</h3>
+      <div class="status-row">
+        <span class="ian-text" style="width: 50px; text-align: right; margin-right: 10px;">Ian:</span>
+        <div id="status_preview_A" class="status-box" style="flex-grow: 1;">HELLO </div>
+      </div>
+      <div class="status-row">
+        <span class="eleri-text" style="width: 50px; text-align: right; margin-right: 10px;">Eleri:</span>
+        <div id="status_preview_B" class="status-box" style="flex-grow: 1;">HI!   </div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ddd;">
+
+  <div style="text-align: center; padding: 0 15px;">
+    <h3 style="margin-bottom: 5px;">Special Characters</h3>
+    <p style="font-size: 0.85em; color: #666; margin-top: 0;">Type uppercase <code>D</code> for <code>&deg;</code> and uppercase <code>W</code> for <code>&#9632;</code> (lowercase <code>d</code>/<code>w</code> stay letters).</p>
+    <p id="char_set_display" style="font-family: monospace; font-size: 1.15em; line-height: 1.5; word-break: break-all; margin-top: 2px; color: #555;"></p>
+
+    <h3 style="margin-bottom: 5px;">Message Log (Simulated)</h3>
+    <div id="message_log" style="text-align: left; font-size: 0.9em; max-height: 160px; overflow-y: auto; padding: 10px; border: 1px solid #eee; background: #fff; border-radius: 6px; margin: 0 auto; max-width: 520px;"></div>
+  </div>
+</div>
+
+<script>
+  const VALID_CHARS = [
+    ' ', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L',
+    'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y',
+    'Z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'd',
+    ',', '$', '.', '?', '-', '!', '@', '&', 'w', '\'', '#', ':'
+  ];
+  const VALID_CHARS_SET = new Set(VALID_CHARS.map(c => c.toUpperCase()));
+  const FLAP_RING = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,.?!-@&#:'°■";
+
+  let senderName = "Visitor";
+  const demoHistory = [
+    { sender: "Ian", target: "Eleri", message: "HI!   ", time: Date.now() - 3600000 },
+    { sender: "Eleri", target: "Ian", message: "HELLO ", time: Date.now() - 1800000 }
+  ];
+
+  function formatPayload(raw) {
+    let out = "";
+    for (let i = 0; i < raw.length; i++) {
+      const c = raw[i];
+      if (c === "D") out += "d";
+      else if (c === "W") out += "w";
+      else if (c === "d") out += "D";
+      else if (c === "w") out += "W";
+      else out += c.toUpperCase();
+    }
+    return out;
+  }
+
+  function translateForDisplay(payload) {
+    return payload.replace(/d/g, "\u00B0").replace(/w/g, "\u25A0");
+  }
+
+  function pad6(str) {
+    return (str + "      ").slice(0, 6);
+  }
+
+  function updateCharCount() {
+    const inputEl = document.getElementById("message_input");
+    const countEl = document.getElementById("char_count_display");
+    const errEl = document.getElementById("validation_error");
+    const previewEl = document.getElementById("flap_preview");
+    const val = inputEl.value;
+    countEl.textContent = String(6 - val.length);
+
+    let invalid = "";
+    for (let i = 0; i < val.length; i++) {
+      if (!VALID_CHARS_SET.has(val[i].toUpperCase())) {
+        invalid = `Unsupported character: "${val[i]}"`;
+        break;
+      }
+    }
+    errEl.textContent = invalid;
+    previewEl.textContent = pad6(translateForDisplay(formatPayload(val)));
+  }
+
+  function animateFlaps(elementId, targetText) {
+    const el = document.getElementById(elementId);
+    const finalPadded = pad6(targetText);
+    let step = 0;
+    const totalSteps = 8;
+    const timer = setInterval(() => {
+      step++;
+      if (step >= totalSteps) {
+        el.textContent = finalPadded;
+        clearInterval(timer);
+        return;
+      }
+      let frame = "";
+      for (let i = 0; i < 6; i++) {
+        frame += (i < step - 2) ? finalPadded[i] : FLAP_RING[Math.floor(Math.random() * FLAP_RING.length)];
+      }
+      el.textContent = frame;
+    }, 65);
+  }
+
+  function renderHistory() {
+    const logEl = document.getElementById("message_log");
+    logEl.innerHTML = demoHistory.slice().reverse().map(item => {
+      const cls = item.target === "Ian" ? "ian-text" : "eleri-text";
+      const timeStr = new Date(item.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      return `<div style="padding: 4px 0; border-bottom: 1px solid #f2f2f2;">
+        <strong>${item.sender}</strong> &rarr; <span class="${cls}">${item.target}</span>:
+        <code>${translateForDisplay(item.message).trim() || "(blank)"}</code>
+        <span style="color:#888; font-size:0.85em; float:right;">${timeStr}</span>
+      </div>`;
+    }).join("");
+  }
+
+  function sendMessage(target) {
+    const inputEl = document.getElementById("message_input");
+    const errEl = document.getElementById("validation_error");
+    const statusEl = document.getElementById("status");
+    const raw = inputEl.value;
+    if (!raw.trim()) {
+      errEl.textContent = "Enter a message first.";
+      return;
+    }
+    if (errEl.textContent) return;
+
+    const payload = pad6(formatPayload(raw));
+    const display = translateForDisplay(payload);
+
+    if (target === "Ian" || target === "Both") {
+      animateFlaps("status_preview_A", display);
+      demoHistory.push({ sender: senderName, target: "Ian", message: payload, time: Date.now() });
+    }
+    if (target === "Eleri" || target === "Both") {
+      animateFlaps("status_preview_B", display);
+      demoHistory.push({ sender: senderName, target: "Eleri", message: payload, time: Date.now() });
+    }
+
+    renderHistory();
+    statusEl.textContent = `Simulated send "${display.trim()}" to ${target}!`;
+    statusEl.style.color = target === "Ian" ? "#007bff" : target === "Eleri" ? "#ff69b4" : "#28a745";
+    inputEl.value = "";
+    updateCharCount();
+  }
+
+  function submitName() {
+    const val = document.getElementById("username_input").value.trim();
+    if (val) senderName = val;
+    document.getElementById("signin-overlay").classList.add("hidden");
+  }
+
+  function clearName() {
+    document.getElementById("signin-overlay").classList.remove("hidden");
+    document.getElementById("username_input").focus();
+  }
+
+  window.addEventListener("load", () => {
+    document.getElementById("char_set_display").textContent =
+      VALID_CHARS.filter(c => c !== " ").map(c => c === "d" ? "D→°" : c === "w" ? "W→■" : c).join(" ");
+    updateCharCount();
+    renderHistory();
+  });
+</script>
+</body>
+</html>

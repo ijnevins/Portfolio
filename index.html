@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ian Nevins</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="container">
+
+    <div class="site-header">
+      <h1>Ian Nevins</h1>
+      <p>M.S. / B.S. Computer Science, Stevens Institute of Technology &mdash; Hoboken, NJ / Avon, CT</p>
+      <p>
+        <a href="mailto:ijnevins@gmail.com">ijnevins@gmail.com</a> &middot;
+        <a href="https://www.linkedin.com/in/iannevins/">LinkedIn</a> &middot;
+        <a href="INevinsResume.pdf">CV</a>
+      </p>
+    </div>
+
+    <ul class="tabnav">
+      <li class="active"><a href="index.html">Projects &amp; Experience</a></li>
+      <li><a href="about.html">About &amp; Photos</a></li>
+    </ul>
+
+    <div class="tabbox">
+      <p>
+        Computer Science graduate at Stevens Institute of Technology (B.S. 2026, M.S. expected
+        Spring 2027) building software systems, applied machine learning pipelines, and
+        electromechanical hardware prototypes.
+        <a href="about.html">Read more about me &amp; view photos &raquo;</a>
+      </p>
+
+      <h2 id="projects">Projects</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Year</th>
+              <th>Project</th>
+              <th>Stack</th>
+              <th>Notes &amp; Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a href="images/catan.jpg"><img class="proj-thumb" src="images/catan.jpg"
+                    alt="Catan Championship &amp; Stats Tracker"></a>
+              </td>
+              <td>2026&ndash;</td>
+              <td><a href="#proj-catan">Catan Championship &amp; Stats Tracker</a></td>
+              <td>JS, HTML, Azure Cosmos DB</td>
+              <td>
+                Match history, win rates, and lineal championship belt tracking.
+                <a href="https://thelongestroad.org/">Website</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="images/splitflap.jpg"><img class="proj-thumb" src="images/splitflap.jpg"
+                    alt="Splitflap Display"></a>
+              </td>
+              <td>2025&ndash;</td>
+              <td><a href="#proj-splitflap">Splitflap Display</a></td>
+              <td>ESP32-S3, C++, MQTT, PCBs</td>
+              <td>
+                Dual 6-module electromechanical displays with web/iPhone queue.
+                <a href="splitflap-demo.html">Website-Demo for security reasons</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="images/micromouse.jpg"><img class="proj-thumb" src="images/micromouse.jpg"
+                    alt="Micromouse Robot"></a>
+              </td>
+              <td>2025&ndash;26</td>
+              <td><a href="#proj-micromouse">Micromouse</a></td>
+              <td>Embedded C, BFS Flood Fill</td>
+              <td>
+                Autonomous 16x16 maze robot; 1st place at IEEE Micromouse.
+                <a href="images/MicroMousePPTX.pdf">Poster (PDF)</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Project Details</h3>
+
+      <div id="proj-catan">
+        <p>
+          <strong>1. Catan Championship &amp; Stats Tracker</strong> &mdash;
+          <a href="https://thelongestroad.org/">thelongestroad.org</a>
+        </p>
+        <p class="meta">August 2026 &ndash; Present | 3-person team</p>
+        <!-- TODO: Save photo to images/catan.jpg and uncomment below -->
+        <!-- <div class="project-photo"><img src="images/catan.jpg" alt="Catan Championship & Stats Tracker"></div> -->
+        <p>
+          Built a JS/HTML web application tracking match histories, player win rates,
+          and statistical tallies across 4-, 5-, and 6-player divisions. Engineered a
+          lineal UFC-style championship belt tracking algorithm calculating title
+          defenses, reigns, and lineage across chronological match logs, backed by an
+          Azure Cosmos DB NoSQL schema for player profiles, match history, and real-time
+          game states.
+        </p>
+      </div>
+
+      <div id="proj-splitflap">
+        <p>
+          <strong>2. Splitflap Display</strong> &mdash;
+          <a href="splitflap-demo.html">Website (Demo)</a>
+        </p>
+        <p class="meta">November 2025 &ndash; Present | ESP32-S3, C++, MQTT</p>
+        <!-- TODO: Save photo to images/splitflap.jpg and uncomment below -->
+        <!-- <div class="project-photo"><img src="images/splitflap.jpg" alt="Splitflap Display"></div> -->
+        <p>
+          Designed, 3D-printed, and assembled dual 6-module electromechanical split-flap
+          displays driven by an ESP32-S3 with custom PCBs, stepper motors, and Hall
+          Effect sensors running a C++ backend. Engineered an MQTT messaging backend
+          for bidirectional communication across hardware units, paired with a web
+          dashboard and iPhone integration to queue messages and synchronize real-time
+          text updates.
+        </p>
+        <div class="project-video">
+          <video controls playsinline preload="metadata" poster="images/splitflap.jpg">
+            <source src="images/splitflap.mp4" type="video/mp4">
+            <source src="images/splitflap.MOV" type="video/quicktime">
+            <a href="images/splitflap.mp4">Download video</a>
+          </video>
+        </div>
+      </div>
+
+      <div id="proj-micromouse">
+        <p>
+          <strong>3. Micromouse</strong> &mdash;
+          <a href="images/MicroMousePPTX.pdf">Poster (PDF)</a>
+        </p>
+        <p class="meta">October 2025 &ndash; May 2026 | 6-person team</p>
+        <!-- TODO: Save photo to images/micromouse.jpg and uncomment below -->
+        <!-- <div class="project-photo"><img src="images/micromouse.jpg" alt="Micromouse Robot"></div> -->
+        <p>
+          Developed an autonomous maze-exploration robot with a BFS Flood Fill
+          algorithm in embedded firmware to map unexplored 16x16 mazes via optimistic
+          exploration and pessimistic pathing. Integrated 4 IR distance sensors, a Mini
+          microcontroller, dual 30:1 gearmotors, and a 3-axis gyroscope on a custom
+          3D-printed body, using a 256-byte flat array for wall tracking and a
+          Bluetooth debugging visualizer. Won first place in all events at the IEEE
+          Micromouse competition among 14 teams and 70 students across the Northeast.
+        </p>
+      </div>
+
+      <h2 id="experience">Work Experience</h2>
+
+      <p><strong>Machine Learning and Data Analyst Intern</strong> &mdash; Stryker (Mahwah, NJ)</p>
+      <p class="meta">May 2026 &ndash; August 2026</p>
+      <ul>
+        <li>Engineered a local end-to-end deep learning pipeline in PyTorch and MONAI using a ResNet18 backbone to
+          classify Stryker hip and knee implants from anonymized orthopedic DICOM X-rays, achieving an F1 score of 0.82
+          comparable to recent studies.</li>
+        <li>Architected an automated clinical trial tracking and competitive intelligence agent for Stryker Orthopaedics
+          using Microsoft Copilot Studio and Power Automate, integrating ClinicalTrials.gov and PubMed APIs across joint
+          reconstruction, knee implants, and robotic-assisted surgery.</li>
+      </ul>
+
+      <p><strong>Data Analytics Intern</strong> &mdash; Creative Artists Agency, Brand Consulting (New York, NY)</p>
+      <p class="meta">June 2025 &ndash; August 2025</p>
+      <ul>
+        <li>Improved workflow and efficiency for the Insights and Analytics team by developing custom software with
+          Python and openpyxl.</li>
+        <li>Streamlined data visualization and fostered cross-departmental collaboration using Power BI.</li>
+        <li>Provided strategic advice to senior executives on the implementation of artificial intelligence tools and
+          data gathering methods.</li>
+      </ul>
+
+      <p><strong>Software Engineering Intern</strong> &mdash; CNC Software (Tolland, CT)</p>
+      <p class="meta">January 2023 &ndash; June 2023</p>
+      <ul>
+        <li>Refactored over 30,000 lines of code in C++ to alleviate company code debt.</li>
+        <li>Partnered with a Senior Software Engineer using SCRUM methodology and attended daily and weekly team
+          reviews.</li>
+        <li>Implemented the newest update of Mastercam for SolidWorks.</li>
+      </ul>
+
+      <p><strong>Substitute Teacher</strong> &mdash; Avon Public Schools (Avon, CT)</p>
+      <p class="meta">December 2023 &ndash; Present</p>
+      <ul>
+        <li>Managed diverse classroom environments across multiple subjects and grade levels, executing lesson plans and
+          adapting instruction to support student learning.</li>
+      </ul>
+
+      <h2>Education &amp; Languages</h2>
+      <ul>
+        <li><strong>Stevens Institute of Technology</strong>, Hoboken, NJ &mdash; M.S. in Computer Science (Expected
+          Spring 2027)</li>
+        <li><strong>Stevens Institute of Technology</strong>, Hoboken, NJ &mdash; B.S. in Computer Science, <em>Summa
+            Cum Laude</em>, GPA: 3.9 (Spring 2026)</li>
+        <li><strong>Honors:</strong> Presidential Scholarship, Edwin A. Stevens Scholarship, Dean&rsquo;s List</li>
+        <li><strong>Coursework:</strong> Concurrent Programming, Cloud Computing, Natural Language Processing, Deep
+          Learning, Data Structures and Algorithms, Computer Architecture and Organization, Linear Algebra</li>
+        <li><strong>Programming Languages:</strong> Python, Java, SQL, C, C++, R, Scheme, CSS, Assembly, HTML,
+          JavaScript, OCaml</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      Ian Nevins &middot; Hoboken, NJ &middot; Updated December 2026
+    </div>
+
+  </div>
+</body>
+
+</html>
