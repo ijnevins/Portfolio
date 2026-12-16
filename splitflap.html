@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splitflap Display (Flippy Flap!) — Ian Nevins</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+  <div id="container">
+
+    <div class="site-header">
+      <h1>Ian Nevins</h1>
+      <p>M.S. / B.S. Computer Science, Stevens Institute of Technology — Hoboken, NJ / Avon, CT</p>
+      <p>
+        <a href="mailto:ijnevins@gmail.com">ijnevins@gmail.com</a> ·
+        860-877-8576 ·
+        <a href="https://www.linkedin.com/in/iannevins/">LinkedIn</a> ·
+        <a href="INevinsResume.pdf">CV</a>
+      </p>
+    </div>
+
+    <ul class="tabnav">
+      <li><a href="index.html">Projects &amp; Experience</a></li>
+      <li><a href="about.html">About &amp; Photos</a></li>
+      <li class="active"><a href="splitflap.html">Splitflap</a></li>
+      <li><a href="micromouse.html">Micromouse</a></li>
+      <li><a href="catan.html">Catan</a></li>
+      <li><a href="chess.html">CNC Chess Set</a></li>
+    </ul>
+
+    <div class="tabbox">
+      <h2>Splitflap Display</h2>
+      <p class="meta">November 2025 – Present | ESP32-S3, C++, MQTT, Custom PCBs</p>
+      <p>
+        <strong>Interactive Frontend Demo:</strong> <a href="splitflap-demo.html">Launch Flippy Flap! Demo</a>
+        <br><strong>GitHub:</strong> <a href="https://github.com/ijnevins/splitflap">Link</a>
+      </p>
+
+      <p></p>
+      <p>Designed, 3D-printed, and assembled dual 6-module electromechanical split-flap displays driven by an ESP32-S3,
+        integrating custom PCBs, stepper motors, and Hall Effect sensors with a C++ backend. Engineered an MQTT
+        messaging backend for bidirectional communication across distributed hardware units, paired with a custom web
+        dashboard and iPhone integration to queue messages and synchronize real-time text updates.&nbsp;<br><br>The
+        project took over 70 prints on the 3d-printers. I needed to refactor much of the code to be compatible with the
+        ESP32-S3 that I bought instead of the ESP32-S1 that it was made for. I also needed to adjust the tick rate of
+        the stepper motors to not draw too much power from the 5v supply. This project is from Scott Bezek's <a
+          href="https://github.com/scottbez1/splitflap/tree/master">github</a> which I forked to create my own
+        version.<br><br>My version includes the website functionality which allows users to send messages directly from
+        their phone. The website includes hardware queuing, allowing multiple messages to be sent at once without
+        overriding the display, an automatic mode which can display the date/day/time, and other features such as a
+        message log and multi phrase handling.</p>
+      <p></p>
+
+      <h3>Website</h3>
+      <p>The website is a demo, not the real product. I created the demo for privacy and security reasons</p>
+
+      <h3>Photos</h3>
+      <div class="table-wrap">
+        <table class="photo-grid">
+          <tbody>
+            <tr>
+              <td><a href="images/IMG_0077.jpg"><img src="images/IMG_0077.jpg" alt="IMG_0077.HEIC"></a>
+                <div class="photo-caption-text">Hello!</div>
+              </td>
+              <td><a href="images/IMG_0080.jpg"><img src="images/IMG_0080.jpg" alt="IMG_0080.HEIC"></a>
+                <div class="photo-caption-text">Automatic Clock</div>
+              </td>
+              <td><a href="images/IMG_0081.jpg"><img src="images/IMG_0081.jpg" alt="IMG_0081.HEIC"></a>
+                <div class="photo-caption-text">Calendar</div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="images/splitflap.jpg"><img src="images/splitflap.jpg" alt="Splitflap Display"></a>
+                <div class="photo-caption-text">Website</div>
+              </td>
+              <td>
+                <a href="images/DDF46393-2A32-4217-97A9-F785809F535A_4_5005_c.jpeg"><img
+                    src="images/DDF46393-2A32-4217-97A9-F785809F535A_4_5005_c.jpeg"
+                    alt="ESP32-S3 and custom PCBs test bench"></a>
+                <div class="photo-caption-text">ESP32-S3 &amp; Custom PCBs</div>
+              </td>
+              <td>
+                <a href="images/C03FA898-A712-4FB8-8E76-4E8B11111710_4_5005_c.jpeg"><img
+                    src="images/C03FA898-A712-4FB8-8E76-4E8B11111710_4_5005_c.jpeg"
+                    alt="Assembled split-flap modules"></a>
+                <div class="photo-caption-text">Disassembled Modules</div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="images/A2F8FF8F-71B9-4F76-ABF1-C13D772FDB2B_1_105_c.jpeg"><img
+                    src="images/A2F8FF8F-71B9-4F76-ABF1-C13D772FDB2B_1_105_c.jpeg"
+                    alt="3D-printed flaps and spools"></a>
+                <div class="photo-caption-text">Tons of Characters</div>
+              </td>
+              <td>
+                <a href="images/88F624A4-6E64-4A79-BCD8-8C2EA789422D_1_105_c.jpeg"><img
+                    src="images/88F624A4-6E64-4A79-BCD8-8C2EA789422D_1_105_c.jpeg" alt="Printed flap sheets"></a>
+                <div class="photo-caption-text">Printed Flap Sheets</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Videos</h3>
+      <div class="project-video">
+        <video controls="" playsinline="" preload="metadata" poster="images/splitflap.jpg">
+          <source src="images/splitflap.mp4" type="video/mp4">
+          <source src="images/splitflap.MOV" type="video/quicktime">
+          <a href="images/splitflap.mp4">Download video</a>
+        </video>
+      </div>
+    </div>
+
+    <div class="footer">
+      Ian Nevins · Hoboken, NJ · Updated December 2026
+    </div>
+
+  </div>
+  <script src="editor.js?v=9"></script>
+</body>
+
+</html>
